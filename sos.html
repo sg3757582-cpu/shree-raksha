@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOS Emergency - Shree Raksha</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+body{
+  background:linear-gradient(135deg,#f7a1b5,#fbc2eb);
+  padding:20px;
+}
+
+.container{
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Heading */
+h2{
+  text-align:center;
+  color:#2c5d8a;
+  margin-bottom:20px;
+}
+
+/* SOS Button */
+.sos-btn{
+  display:block;
+  margin:20px auto;
+  background:#ff4d4d;
+  border:none;
+  padding:15px 30px;
+  border-radius:30px;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* Map */
+#map{
+  margin-top:20px;
+}
+
+/* Buttons */
+.actions{
+  margin-top:20px;
+  text-align:center;
+}
+
+.actions a{
+  display:inline-block;
+  margin:10px;
+  padding:10px 15px;
+  background:#2c5d8a;
+  color:#fff;
+  border-radius:10px;
+  text-decoration:none;
+}
+
+/* Instructions */
+.instructions{
+  margin-top:30px;
+  padding:15px;
+  background:#f2f4f7;
+  border-radius:10px;
+}
+
+.instructions ul{
+  padding-left:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🚨 Emergency SOS</h2>
+
+<button class="sos-btn">Send SOS</button>
+
+<!-- Map -->
+<div id="map"></div>
+
+<!-- Quick Actions -->
+<div class="actions">
+<a href="tel:1091">📞 Women Helpline</a>
+<a href="tel:112">🚨 Emergency Call</a>
+<a href="https://www.google.com/maps/search/police+station+near+me" target="_blank">
+🚔 Nearby Police Station
+</a>
+</div>
+
+<!-- Instructions -->
+<div class="instructions">
+<h3>Instructions:</h3>
+<ul>
+<li>Click the SOS button in case of emergency</li>
+<li>Your live location will be shared instantly</li>
+<li>Use helpline numbers for immediate help</li>
+<li>Stay calm and move to a safe place</li>
+</ul>
+</div>
+
+</div>
+
+
+<!-- Firebase SDK (Compat Version) -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="firebase-init.js"></script>
+
+<script>
+// --- AUTH CHECK ---
+auth.onAuthStateChanged(user => {
+    if (!user) {
+        window.location.href = "login.html";
+    }
+});
+
+
+// SOS BUTTON
+const sosBtn = document.querySelector(".sos-btn");
+
+sosBtn.addEventListener("click", function () {
+
+    const sendEmergency = (lat, lon) => {
+        let message = "🚨 EMERGENCY! I need help!";
+        if (lat !== null && lon !== null) {
+            let link = "https://www.google.com/maps?q=" + lat + "," + lon;
+            message += "\nMy Location: " + link;
+            // 📍 SHOW MAP
+            document.getElementById("map").innerHTML =
+            '<iframe width="100%" height="300" src="https://maps.google.com/maps?q=' 
+            + lat + ',' + lon + '&z=15&output=embed"></iframe>';
+        } else {
+            message += "\nLocation: Unavailable";
+            document.getElementById("map").innerHTML = "<p>Location unavailable</p>";
+        }
+
+        // 🚀 BACKEND LOGGING
+        if (typeof window.logSOS === 'function') {
+            window.logSOS(lat, lon);
+        } else {
+            console.error("logSOS function not found!");
+        }
+
+        // Open WhatsApp
+        let whatsappURL = "https://wa.me/?text=" + encodeURIComponent(message);
+        window.open(whatsappURL);
+    };
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function (position) {
+                sendEmergency(position.coords.latitude, position.coords.longitude);
+            },
+            function (error) {
+                alert("Location Error: " + error.message + "\nSOS will be sent without exact location.");
+                sendEmergency(null, null);
+            },
+            { timeout: 10000 }
+        );
+    } else {
+        alert("Geolocation not supported. SOS will be sent without exact location.");
+        sendEmergency(null, null);
+    }
+
+});
+
+</script>
+
+</body>
+</html>

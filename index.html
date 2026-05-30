@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shree Raksha</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:linear-gradient(135deg,#f7a1b5,#fbc2eb);padding:30px}
+
+.container{
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Navbar */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+  background:linear-gradient(90deg,#ff6a88,#ff7e5f);
+  color:#fff;
+}
+.navbar a{
+  color:#fff;
+  margin:0 15px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* Hero */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:50px;
+}
+.hero-text h1{
+  font-size:40px;
+  color:#2c5d8a;
+}
+.hero-text p{
+  margin:10px 0;
+  color:#666;
+}
+
+.sos-btn{
+  background:#ff5e62;
+  border:none;
+  padding:15px 25px;
+  border-radius:25px;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+.hero img{
+  width:300px;
+}
+
+/* Cards */
+.cards{
+  display:flex;
+  justify-content:space-around;
+  padding:30px;
+  background:#f2f4f7;
+}
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+  width:150px;
+  box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+.card img{width:50px;margin-bottom:10px}
+
+/* FAQ */
+.faq-section{
+padding:40px;
+background:#fff;
+}
+
+.faq-section h2{
+text-align:center;
+margin-bottom:20px;
+color:#2c5d8a;
+}
+
+.faq{
+margin-bottom:10px;
+}
+
+.faq-question{
+width:100%;
+padding:15px;
+border:none;
+background:#ff7e5f;
+color:#fff;
+font-size:16px;
+cursor:pointer;
+border-radius:8px;
+}
+
+.faq-answer{
+display:none;
+padding:15px;
+background:#f2f4f7;
+border-radius:8px;
+margin-top:5px;
+}
+
+/* Footer */
+.footer{
+  background:#2c4a7a;
+  color:#fff;
+  text-align:center;
+  padding:15px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero{flex-direction:column;text-align:center}
+  .cards{flex-wrap:wrap;gap:20px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Navbar -->
+<div class="navbar">
+<h2>Shree Raksha</h2>
+<div>
+<a href="#">Home</a>
+<a href="sos.html">SOS</a>
+<a href="#">Analysis</a>
+
+<a href="helpline_page.html">Helpline</a>
+<a href="#" onclick="logout()" style="color:#ffdada;">Logout</a>
+
+</div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+<div class="hero-text">
+<h1>Your Safety, Our Priority</h1>
+<p>Smart Women Safety Web Application</p>
+<button class="sos-btn">🚨 Send SOS</button>
+</div>
+
+<img src="police.png" width="300">
+</div>
+
+<!-- Cards -->
+<div class="cards">
+<div class="card">
+<img src="https://img.icons8.com/color/96/alarm.png"/>
+<h3>SOS</h3>
+</div>
+
+
+<a href="analysis.html" style="text-decoration:none; color:inherit;">
+<div class="card">
+<img src="https://img.icons8.com/color/96/combo-chart.png"/>
+<h3>Analysis</h3>
+</div>
+</a>
+
+
+
+<a href="safety_tips.html" style="text-decoration:none; color:inherit;">
+<div class="card">
+<img src="https://img.icons8.com/color/96/shield.png"/>
+<h3>Tips</h3>
+</div>
+</a>
+
+
+<div class="card">
+<img src="https://img.icons8.com/color/96/news.png"/>
+<h3>News</h3>
+</div>
+
+<div class="card">
+<img src="https://img.icons8.com/color/96/phone.png"/>
+<h3>Helpline</h3>
+</div>
+</div>
+
+<!-- FAQ Section -->
+<div class="faq-section">
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq">
+<button class="faq-question">What is Shree Raksha?</button>
+<div class="faq-answer">
+<p>Shree Raksha is a women safety web application that helps users send SOS alerts and access emergency help.</p>
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">How does SOS work?</button>
+<div class="faq-answer">
+<p>When you click the SOS button, emergency alerts are sent to your saved contacts.</p>
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">Is this app free?</button>
+<div class="faq-answer">
+<p>Yes, Shree Raksha basic safety features are completely free.</p>
+</div>
+</div>
+
+<div class="faq">
+<button class="faq-question">How can I contact emergency services?</button>
+<div class="faq-answer">
+<p>You can use the helpline section or press SOS button for immediate help.</p>
+</div>
+</div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+Emergency Helpline: 1091 | Stay Safe
+</div>
+
+</div>
+
+
+<!-- Firebase SDK (Compat Version) -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="firebase-init.js"></script>
+
+
+<script>
+// --- AUTH CHECK ---
+auth.onAuthStateChanged(user => {
+    if (!user) {
+        window.location.href = "login.html";
+    } else {
+        console.log("Logged in as:", user.email);
+        // Optional: Fetch user name from Firestore
+        db.collection("users").doc(user.uid).get().then(doc => {
+            if (doc.exists) {
+                document.querySelector(".hero-text h1").innerText = "Welcome, " + doc.data().name;
+            }
+        });
+    }
+});
+
+function logout() {
+    auth.signOut();
+}
+
+
+const faq = document.querySelectorAll(".faq-question");
+
+faq.forEach(button => {
+  button.addEventListener("click", () => {
+    const answer = button.nextElementSibling;
+    answer.style.display =
+      answer.style.display === "block" ? "none" : "block";
+  });
+});
+
+// SOS BUTTON
+const sosBtn = document.querySelector(".sos-btn");
+
+sosBtn.addEventListener("click", function () {
+
+    const sendEmergency = (lat, lon) => {
+        let message = "🚨 EMERGENCY! I need help!";
+        if (lat !== null && lon !== null) {
+            let link = "https://www.google.com/maps?q=" + lat + "," + lon;
+            message += "\nMy Location: " + link;
+        } else {
+            message += "\nLocation: Unavailable";
+        }
+
+        // 🚀 BACKEND LOGGING
+        if (typeof window.logSOS === 'function') {
+            window.logSOS(lat, lon);
+        } else {
+            console.error("logSOS function not found!");
+        }
+
+        // Open WhatsApp
+        let whatsappURL = "https://wa.me/?text=" + encodeURIComponent(message);
+        window.open(whatsappURL);
+    };
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function (position) {
+                sendEmergency(position.coords.latitude, position.coords.longitude);
+            },
+            function (error) {
+                console.warn("Location Error:", error.message);
+                alert("Location Error: " + error.message + "\nSOS will be sent without exact location.");
+                sendEmergency(null, null);
+            },
+            { timeout: 10000 } // Add a 10-second timeout to prevent infinite hanging
+        );
+    } else {
+        alert("Geolocation not supported. SOS will be sent without exact location.");
+        sendEmergency(null, null);
+    }
+
+});
+</script>
+
+</body>
+</html>

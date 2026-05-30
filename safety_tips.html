@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety Tips - Shree Raksha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6a88;
+            --secondary: #ff7e5f;
+            --accent: #2c5d8a;
+            --bg: #fdf2f4;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f7a1b5, #fbc2eb);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .tip-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(to right, #fff, #fff5f6);
+        }
+
+        .tip-icon {
+            font-size: 2rem;
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 15px;
+            color: var(--primary);
+        }
+
+        .tip-content h3 {
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        .tip-content p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .loader {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .loader.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tip-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            .header h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="back-btn">← Back to Home</a>
+        
+        <div class="header">
+            <h1>Safety Tips</h1>
+            <p>Empowering you with knowledge to stay safe and alert.</p>
+        </div>
+
+        <div id="loader" class="loader active">
+            <p>Fetching latest tips from backend...</p>
+        </div>
+
+        <div class="tips-grid" id="tips-container">
+            <!-- Tips will be loaded here dynamically -->
+        </div>
+    </div>
+
+    <!-- Firebase SDK (Compat Version) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-init.js"></script>
+
+    <script>
+        const container = document.getElementById('tips-container');
+        const loader = document.getElementById('loader');
+
+        // Initial fallback tips if database is empty
+        const fallbackTips = [
+            {
+                title: "Keep Emergency Contacts Ready",
+                description: "Save emergency numbers on speed dial and keep your family informed about your location.",
+                icon: "📞"
+            },
+            {
+                title: "Stay Aware of Surroundings",
+                description: "Avoid using headphones in isolated areas. Be alert and trust your instincts.",
+                icon: "👁️"
+            },
+            {
+                title: "Share Live Location",
+                description: "Use apps like WhatsApp to share your live location with trusted friends when traveling late.",
+                icon: "📍"
+            }
+        ];
+
+        async function loadTips() {
+            try {
+                // Wait for firebase to be ready
+                const checkFirebase = setInterval(async () => {
+                    if (window.getSafetyTips) {
+                        clearInterval(checkFirebase);
+                        
+                        let tips = await window.getSafetyTips();
+                        
+                        if (tips.length === 0) {
+                            console.log("No tips in DB, using fallback");
+                            tips = fallbackTips;
+                        }
+
+                        loader.classList.remove('active');
+                        renderTips(tips);
+                    }
+                }, 100);
+            } catch (error) {
+                console.error("Error loading tips:", error);
+                renderTips(fallbackTips);
+            }
+        }
+
+        function renderTips(tips) {
+            container.innerHTML = '';
+            tips.forEach((tip, index) => {
+                const card = document.createElement('div');
+                card.className = 'tip-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+                    <div class="tip-icon">${tip.icon || '🛡️'}</div>
+                    <div class="tip-content">
+                        <h3>${tip.title}</h3>
+                        <p>${tip.description}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        loadTips();
+    </script>
+</body>
+</html>
